@@ -1,0 +1,70 @@
+{
+  "agent_name": "External Confirmation Matcher",
+  "agent_id": "6965a09153963ad1e1151724",
+  "test_message": "Match these counterparty confirmations: Confirmation ID: CP-001, Trade Ref: FX-2025-001, ISIN: US0378331005, Quantity: 1000, Price: 150.30 USD, Counterparty: Goldman Sachs, Confirm Date: 2025-01-15. Confirmation ID: CP-002, Trade Ref: FX-2025-003, ISIN: DE0005140008, Quantity: 750, Price: 120.00 EUR, Counterparty: Deutsche Bank, Confirm Date: 2025-01-15",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-13T01:35:24.321984",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "confirmations_processed": 2,
+      "matched_trades": [
+        {
+          "confirmation_id": "CP-001",
+          "trade_ref": "FX-2025-001",
+          "isin": "US0378331005",
+          "quantity": 1000,
+          "price": "150.30 USD",
+          "counterparty": "Goldman Sachs",
+          "confirm_date": "2025-01-15",
+          "internal_trade_match": {
+            "trade_ref": "FX-2025-001",
+            "isin": "US0378331005",
+            "quantity": 1000,
+            "price": "150.30 USD",
+            "counterparty": "Goldman Sachs",
+            "trade_date": "2025-01-15"
+          },
+          "confidence_score": 1.0,
+          "match_type": "perfect"
+        },
+        {
+          "confirmation_id": "CP-002",
+          "trade_ref": "FX-2025-003",
+          "isin": "DE0005140008",
+          "quantity": 750,
+          "price": "120.00 EUR",
+          "counterparty": "Deutsche Bank",
+          "confirm_date": "2025-01-15",
+          "internal_trade_match": {
+            "trade_ref": "FX-2025-003",
+            "isin": "DE0005140008",
+            "quantity": 750,
+            "price": "120.00 EUR",
+            "counterparty": "Deutsche Bank",
+            "trade_date": "2025-01-15"
+          },
+          "confidence_score": 1.0,
+          "match_type": "perfect"
+        }
+      ],
+      "confirmation_breaks": [],
+      "timing_mismatches": [],
+      "unmatched_confirmations": [],
+      "match_statistics": {
+        "total_matches": 2,
+        "perfect_matches": 2,
+        "fuzzy_matches": 0,
+        "no_matches": 0
+      },
+      "summary": "All 2 counterparty confirmations were perfectly matched to internal trades. No confirmation breaks or timing mismatches were found."
+    },
+    "metadata": {
+      "agent_name": "External Confirmation Matcher",
+      "timestamp": "2024-06-14T19:54:07Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"confirmations_processed\": 2,\n    \"matched_trades\": [\n      {\n        \"confirmation_id\": \"CP-001\",\n        \"trade_ref\": \"FX-2025-001\",\n        \"isin\": \"US0378331005\",\n        \"quantity\": 1000,\n        \"price\": \"150.30 USD\",\n        \"counterparty\": \"Goldman Sachs\",\n        \"confirm_date\": \"2025-01-15\",\n        \"internal_trade_match\": {\n          \"trade_ref\": \"FX-2025-001\",\n          \"isin\": \"US0378331005\",\n          \"quantity\": 1000,\n          \"price\": \"150.30 USD\",\n          \"counterparty\": \"Goldman Sachs\",\n          \"trade_date\": \"2025-01-15\"\n        },\n        \"confidence_score\": 1.00,\n        \"match_type\": \"perfect\"\n      },\n      {\n        \"confirmation_id\": \"CP-002\",\n        \"trade_ref\": \"FX-2025-003\",\n        \"isin\": \"DE0005140008\",\n        \"quantity\": 750,\n        \"price\": \"120.00 EUR\",\n        \"counterparty\": \"Deutsche Bank\",\n        \"confirm_date\": \"2025-01-15\",\n        \"internal_trade_match\": {\n          \"trade_ref\": \"FX-2025-003\",\n          \"isin\": \"DE0005140008\",\n          \"quantity\": 750,\n          \"price\": \"120.00 EUR\",\n          \"counterparty\": \"Deutsche Bank\",\n          \"trade_date\": \"2025-01-15\"\n        },\n        \"confidence_score\": 1.00,\n        \"match_type\": \"perfect\"\n      }\n    ],\n    \"confirmation_breaks\": [],\n    \"timing_mismatches\": [],\n    \"unmatched_confirmations\": [],\n    \"match_statistics\": {\n      \"total_matches\": 2,\n      \"perfect_matches\": 2,\n      \"fuzzy_matches\": 0,\n      \"no_matches\": 0\n    },\n    \"summary\": \"All 2 counterparty confirmations were perfectly matched to internal trades. No confirmation breaks or timing mismatches were found.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"External Confirmation Matcher\",\n    \"timestamp\": \"2024-06-14T19:54:07Z\"\n  }\n}"
+}

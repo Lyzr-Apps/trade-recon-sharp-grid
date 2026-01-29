@@ -1,0 +1,302 @@
+{
+  "agent_name": "Audit Report Agent",
+  "agent_id": "6965a0f053963ad1e115172f",
+  "agent_purpose": "recommendation",
+  "description": "Generates comprehensive audit reports with break summaries, resolution actions, and compliance documentation",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "report_id": "string",
+      "report_type": "string",
+      "executive_summary": {
+        "total_trades_processed": "number",
+        "total_breaks_identified": "number",
+        "critical_issues": "number",
+        "compliance_status": "string"
+      },
+      "break_summary": {
+        "by_severity": {
+          "critical": "number",
+          "high": "number",
+          "medium": "number",
+          "low": "number"
+        },
+        "by_type": [
+          {
+            "type": "string",
+            "count": "number",
+            "severity": "string"
+          }
+        ]
+      },
+      "resolution_actions": [
+        {
+          "issue": "string",
+          "severity": "string",
+          "action": "string"
+        }
+      ],
+      "audit_trail": [
+        {
+          "timestamp": "string",
+          "user": "string",
+          "action": "string"
+        }
+      ],
+      "compliance_notes": "string",
+      "recommendations": [
+        "string"
+      ],
+      "report_generated_at": "string",
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "report_id": "recon_audit_20250115_001",
+      "report_type": "reconciliation_audit",
+      "executive_summary": {
+        "total_trades_processed": 2847,
+        "total_breaks_identified": 58,
+        "critical_issues": 3,
+        "compliance_status": "review_required"
+      },
+      "break_summary": {
+        "by_severity": {
+          "critical": 3,
+          "high": 12,
+          "medium": 28,
+          "low": 15
+        },
+        "by_type": [
+          {
+            "type": "Settlement discrepancy",
+            "count": 16,
+            "severity": "high"
+          },
+          {
+            "type": "Unmatched counterparty",
+            "count": 10,
+            "severity": "medium"
+          },
+          {
+            "type": "Missing confirmation",
+            "count": 8,
+            "severity": "medium"
+          },
+          {
+            "type": "Pricing variance",
+            "count": 7,
+            "severity": "critical"
+          },
+          {
+            "type": "Trade duplication",
+            "count": 5,
+            "severity": "low"
+          },
+          {
+            "type": "Other",
+            "count": 12,
+            "severity": "varied"
+          }
+        ]
+      },
+      "resolution_actions": [
+        {
+          "issue": "Pricing variance",
+          "severity": "critical",
+          "action": "Immediate review of affected trades and escalation to risk management. Price sources to be verified and root cause analysis performed by end of day."
+        },
+        {
+          "issue": "Settlement discrepancy",
+          "severity": "high",
+          "action": "Operations team to reconcile trade details with custodians and counterparties. Discrepancies to be resolved within T+1."
+        },
+        {
+          "issue": "Unmatched counterparty",
+          "severity": "medium",
+          "action": "Investigate counterparty static data for errors. Contact counterparties to confirm trade details and update records accordingly."
+        },
+        {
+          "issue": "Missing confirmation",
+          "severity": "medium",
+          "action": "Follow up with counterparties for confirmation. Trades to be suspended from further processing until confirmation is received."
+        },
+        {
+          "issue": "Trade duplication",
+          "severity": "low",
+          "action": "Review trade booking process. Remove duplicates and reinforce system controls."
+        }
+      ],
+      "audit_trail": [
+        {
+          "timestamp": "2025-01-15T09:00:00Z",
+          "user": "system",
+          "action": "Reconciliation process initiated for Trades dated 2025-01-15"
+        },
+        {
+          "timestamp": "2025-01-15T09:45:00Z",
+          "user": "system",
+          "action": "Automated matching process completed. 2,789 matched, 58 breaks identified"
+        },
+        {
+          "timestamp": "2025-01-15T10:00:00Z",
+          "user": "analyst-jdoe",
+          "action": "Breaks categorized and severity assigned"
+        },
+        {
+          "timestamp": "2025-01-15T10:30:00Z",
+          "user": "team-lead-asmith",
+          "action": "Critical pricing variances escalated to risk management"
+        },
+        {
+          "timestamp": "2025-01-15T11:00:00Z",
+          "user": "ops-mteam",
+          "action": "Settlement discrepancies communicated to counterparties"
+        }
+      ],
+      "compliance_notes": "Three critical pricing breaks require management review and possible regulatory notification. Resolution of all high and critical items targeted for completion within regulatory T+1 timelines. Ongoing monitoring and escalation processes adhered to, but a full review is recommended due to multiple categories of breaks.",
+      "recommendations": [
+        "Enhance automated checks around trade pricing to reduce occurrence of critical breaks.",
+        "Review and strengthen counterparty data validation.",
+        "Implement stricter controls to identify trade duplications pre-booking.",
+        "Increase staff training on confirmation follow-up procedures."
+      ],
+      "report_generated_at": "2025-01-15T12:00:00Z",
+      "summary": "58 breaks were identified out of 2,847 processed trades for 2025-01-15, including 3 critical pricing variances. Immediate resolution actions have been initiated, with escalations in place for the most severe cases. Further process improvements are recommended to minimize recurring break types."
+    },
+    "metadata": {
+      "agent_name": "Audit Report Agent",
+      "timestamp": "2025-01-15T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-13T01:36:44.473913",
+  "test_message_used": "Provide sample recommendations for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "report_id": "recon_audit_20250115_001",
+      "report_type": "reconciliation_audit",
+      "executive_summary": {
+        "total_trades_processed": 2847,
+        "total_breaks_identified": 58,
+        "critical_issues": 3,
+        "compliance_status": "review_required"
+      },
+      "break_summary": {
+        "by_severity": {
+          "critical": 3,
+          "high": 12,
+          "medium": 28,
+          "low": 15
+        },
+        "by_type": [
+          {
+            "type": "Settlement discrepancy",
+            "count": 16,
+            "severity": "high"
+          },
+          {
+            "type": "Unmatched counterparty",
+            "count": 10,
+            "severity": "medium"
+          },
+          {
+            "type": "Missing confirmation",
+            "count": 8,
+            "severity": "medium"
+          },
+          {
+            "type": "Pricing variance",
+            "count": 7,
+            "severity": "critical"
+          },
+          {
+            "type": "Trade duplication",
+            "count": 5,
+            "severity": "low"
+          },
+          {
+            "type": "Other",
+            "count": 12,
+            "severity": "varied"
+          }
+        ]
+      },
+      "resolution_actions": [
+        {
+          "issue": "Pricing variance",
+          "severity": "critical",
+          "action": "Immediate review of affected trades and escalation to risk management. Price sources to be verified and root cause analysis performed by end of day."
+        },
+        {
+          "issue": "Settlement discrepancy",
+          "severity": "high",
+          "action": "Operations team to reconcile trade details with custodians and counterparties. Discrepancies to be resolved within T+1."
+        },
+        {
+          "issue": "Unmatched counterparty",
+          "severity": "medium",
+          "action": "Investigate counterparty static data for errors. Contact counterparties to confirm trade details and update records accordingly."
+        },
+        {
+          "issue": "Missing confirmation",
+          "severity": "medium",
+          "action": "Follow up with counterparties for confirmation. Trades to be suspended from further processing until confirmation is received."
+        },
+        {
+          "issue": "Trade duplication",
+          "severity": "low",
+          "action": "Review trade booking process. Remove duplicates and reinforce system controls."
+        }
+      ],
+      "audit_trail": [
+        {
+          "timestamp": "2025-01-15T09:00:00Z",
+          "user": "system",
+          "action": "Reconciliation process initiated for Trades dated 2025-01-15"
+        },
+        {
+          "timestamp": "2025-01-15T09:45:00Z",
+          "user": "system",
+          "action": "Automated matching process completed. 2,789 matched, 58 breaks identified"
+        },
+        {
+          "timestamp": "2025-01-15T10:00:00Z",
+          "user": "analyst-jdoe",
+          "action": "Breaks categorized and severity assigned"
+        },
+        {
+          "timestamp": "2025-01-15T10:30:00Z",
+          "user": "team-lead-asmith",
+          "action": "Critical pricing variances escalated to risk management"
+        },
+        {
+          "timestamp": "2025-01-15T11:00:00Z",
+          "user": "ops-mteam",
+          "action": "Settlement discrepancies communicated to counterparties"
+        }
+      ],
+      "compliance_notes": "Three critical pricing breaks require management review and possible regulatory notification. Resolution of all high and critical items targeted for completion within regulatory T+1 timelines. Ongoing monitoring and escalation processes adhered to, but a full review is recommended due to multiple categories of breaks.",
+      "recommendations": [
+        "Enhance automated checks around trade pricing to reduce occurrence of critical breaks.",
+        "Review and strengthen counterparty data validation.",
+        "Implement stricter controls to identify trade duplications pre-booking.",
+        "Increase staff training on confirmation follow-up procedures."
+      ],
+      "report_generated_at": "2025-01-15T12:00:00Z",
+      "summary": "58 breaks were identified out of 2,847 processed trades for 2025-01-15, including 3 critical pricing variances. Immediate resolution actions have been initiated, with escalations in place for the most severe cases. Further process improvements are recommended to minimize recurring break types."
+    },
+    "metadata": {
+      "agent_name": "Audit Report Agent",
+      "timestamp": "2025-01-15T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

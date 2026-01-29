@@ -1,0 +1,45 @@
+{
+  "agent_name": "Internal Trade Analyzer",
+  "agent_id": "6965a07cee6d749fb303d731",
+  "test_message": "Analyze these internal trades: Trade ID: FX-2025-001, ISIN: US0378331005, Quantity: 1000, Price: 150.25 USD, Currency: USD, Trade Date: 2025-01-15. Trade ID: FX-2025-002, ISIN: GB0002374006, Quantity: 500, Price: 85.50 GBP, Currency: GBP, Trade Date: 2025-01-15",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-13T01:35:19.594287",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "trades_processed": 2,
+      "valid_trades": [
+        {
+          "trade_id": "FX-2025-001",
+          "isin": "US0378331005",
+          "quantity": 1000,
+          "price": 150.25,
+          "currency": "USD",
+          "trade_date": "2025-01-15"
+        },
+        {
+          "trade_id": "FX-2025-002",
+          "isin": "GB0002374006",
+          "quantity": 500,
+          "price": 85.5,
+          "currency": "GBP",
+          "trade_date": "2025-01-15"
+        }
+      ],
+      "data_quality_issues": [],
+      "normalization_summary": {
+        "total_normalized": 2,
+        "currency_conversions": 0,
+        "isin_standardizations": 2
+      },
+      "summary": "Processed 2 trades. All fields present and formats valid. ISINs and currencies standardized. No data quality issues detected."
+    },
+    "metadata": {
+      "agent_name": "Internal Trade Analyzer",
+      "timestamp": "2024-06-13T19:15:28Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"trades_processed\": 2,\n    \"valid_trades\": [\n      {\n        \"trade_id\": \"FX-2025-001\",\n        \"isin\": \"US0378331005\",\n        \"quantity\": 1000,\n        \"price\": 150.25,\n        \"currency\": \"USD\",\n        \"trade_date\": \"2025-01-15\"\n      },\n      {\n        \"trade_id\": \"FX-2025-002\",\n        \"isin\": \"GB0002374006\",\n        \"quantity\": 500,\n        \"price\": 85.50,\n        \"currency\": \"GBP\",\n        \"trade_date\": \"2025-01-15\"\n      }\n    ],\n    \"data_quality_issues\": [],\n    \"normalization_summary\": {\n      \"total_normalized\": 2,\n      \"currency_conversions\": 0,\n      \"isin_standardizations\": 2\n    },\n    \"summary\": \"Processed 2 trades. All fields present and formats valid. ISINs and currencies standardized. No data quality issues detected.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Internal Trade Analyzer\",\n    \"timestamp\": \"2024-06-13T19:15:28Z\"\n  }\n}"
+}

@@ -1,0 +1,204 @@
+{
+  "agent_name": "Reconciliation Coordinator",
+  "agent_id": "6965a0cc53963ad1e1151725",
+  "agent_purpose": "manager",
+  "description": "Orchestrates trade reconciliation workflow, aggregates sub-agent results, generates exception recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "reconciliation_summary": {
+        "total_internal_trades": "number",
+        "total_external_confirmations": "number",
+        "matched_trades": "number",
+        "unmatched_trades": "number",
+        "breaks_identified": "number"
+      },
+      "break_analysis": {
+        "critical_breaks": [
+          {
+            "exception_group": "string",
+            "count": "number",
+            "description": "string"
+          }
+        ],
+        "high_priority_breaks": [
+          {
+            "exception_group": "string",
+            "description": "string"
+          }
+        ],
+        "medium_priority_breaks": [
+          {
+            "exception_group": "string",
+            "count": "number",
+            "description": "string"
+          }
+        ],
+        "low_priority_breaks": [
+          {
+            "exception_group": "string",
+            "count": "number",
+            "description": "string"
+          }
+        ]
+      },
+      "exception_recommendations": [
+        "string"
+      ],
+      "data_quality_summary": "string",
+      "compliance_status": "string",
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_invoked": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "reconciliation_summary": {
+        "total_internal_trades": 2847,
+        "total_external_confirmations": 2831,
+        "matched_trades": 2671,
+        "unmatched_trades": 176,
+        "breaks_identified": 442
+      },
+      "break_analysis": {
+        "critical_breaks": [
+          {
+            "exception_group": "Data Quality Issues",
+            "count": 2847,
+            "description": "Missing required fields, invalid ISIN/quantity/price, and negative or zero values in internal trades. Immediate remediation required."
+          },
+          {
+            "exception_group": "Counterparty Mismatches",
+            "description": "Mismatch in counterparty names impacting match quality and legal validation. Investigate urgently."
+          }
+        ],
+        "high_priority_breaks": [
+          {
+            "exception_group": "Amount/Settlement Date Mismatches",
+            "description": "Significant discrepancies in amounts and/or settlement dates impacting risk, exposure, and settlement accuracy. Coordinate with counterparties and amend records."
+          },
+          {
+            "exception_group": "Timing Mismatches >24h",
+            "description": "Confirmations received more than 24 hours after trade date can impact regulatory compliance. Address process bottlenecks."
+          }
+        ],
+        "medium_priority_breaks": [
+          {
+            "exception_group": "Fuzzy Matches",
+            "count": 218,
+            "description": "Discrepancies within tolerance (e.g., minor price, quantity, or date differences). Review for approval/documentation."
+          }
+        ],
+        "low_priority_breaks": [
+          {
+            "exception_group": "Unmatched Confirmations",
+            "count": 160,
+            "description": "Confirmations that are not matched, likely due to timing or booking delays. Monitor, reconcile next cycle, and escalate if they persist."
+          }
+        ]
+      },
+      "exception_recommendations": [
+        "Reject and correct all trades with missing/invalid mandatory data; reprocess after correction.",
+        "Engage with counterparties to resolve counterparty mismatches and legal discrepancies.",
+        "Investigate and remediate amount/settlement date mismatches immediately; escalate unresolved issues over 24h.",
+        "Review and, if within policy, override and approve medium-priority fuzzy matches with proper documentation.",
+        "Monitor unmatched confirmations for resolution in the next cycle; escalate if still unmatched after 48h.",
+        "Remediate process bottlenecks causing late confirmations and improve counterparty communication.",
+        "Continually enhance pre-trade and post-trade validation controls to prevent recurrence."
+      ],
+      "data_quality_summary": "Widespread critical data quality issues: missing/invalid ISIN, quantity, price, or currency; 719 currency conversions and 2,734 ISIN standardizations performed.",
+      "compliance_status": "Significant breaches detected: Non-compliance due to data quality failures, late confirmations, and counterparty mismatches. Immediate remediation and escalation required.",
+      "summary": "Reconciliation of 2,847 internal trades against 2,831 external confirmations achieved 2,671 matches (2,453 perfect, 218 fuzzy). Identified 442 key breaks: majority are data quality/critical, with high-priority splits between economic/timing breaks. Several compliance risks require urgent remediation, particularly in data quality, economic mismatches, and late confirmations."
+    },
+    "metadata": {
+      "agent_name": "Reconciliation Coordinator",
+      "timestamp": "2024-06-17T16:21:00Z",
+      "sub_agents_invoked": [
+        "Internal Trade Analyzer",
+        "External Confirmation Matcher",
+        "Rules & Tolerance Agent"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-13T01:36:26.704342",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "reconciliation_summary": {
+        "total_internal_trades": 2847,
+        "total_external_confirmations": 2831,
+        "matched_trades": 2671,
+        "unmatched_trades": 176,
+        "breaks_identified": 442
+      },
+      "break_analysis": {
+        "critical_breaks": [
+          {
+            "exception_group": "Data Quality Issues",
+            "count": 2847,
+            "description": "Missing required fields, invalid ISIN/quantity/price, and negative or zero values in internal trades. Immediate remediation required."
+          },
+          {
+            "exception_group": "Counterparty Mismatches",
+            "description": "Mismatch in counterparty names impacting match quality and legal validation. Investigate urgently."
+          }
+        ],
+        "high_priority_breaks": [
+          {
+            "exception_group": "Amount/Settlement Date Mismatches",
+            "description": "Significant discrepancies in amounts and/or settlement dates impacting risk, exposure, and settlement accuracy. Coordinate with counterparties and amend records."
+          },
+          {
+            "exception_group": "Timing Mismatches >24h",
+            "description": "Confirmations received more than 24 hours after trade date can impact regulatory compliance. Address process bottlenecks."
+          }
+        ],
+        "medium_priority_breaks": [
+          {
+            "exception_group": "Fuzzy Matches",
+            "count": 218,
+            "description": "Discrepancies within tolerance (e.g., minor price, quantity, or date differences). Review for approval/documentation."
+          }
+        ],
+        "low_priority_breaks": [
+          {
+            "exception_group": "Unmatched Confirmations",
+            "count": 160,
+            "description": "Confirmations that are not matched, likely due to timing or booking delays. Monitor, reconcile next cycle, and escalate if they persist."
+          }
+        ]
+      },
+      "exception_recommendations": [
+        "Reject and correct all trades with missing/invalid mandatory data; reprocess after correction.",
+        "Engage with counterparties to resolve counterparty mismatches and legal discrepancies.",
+        "Investigate and remediate amount/settlement date mismatches immediately; escalate unresolved issues over 24h.",
+        "Review and, if within policy, override and approve medium-priority fuzzy matches with proper documentation.",
+        "Monitor unmatched confirmations for resolution in the next cycle; escalate if still unmatched after 48h.",
+        "Remediate process bottlenecks causing late confirmations and improve counterparty communication.",
+        "Continually enhance pre-trade and post-trade validation controls to prevent recurrence."
+      ],
+      "data_quality_summary": "Widespread critical data quality issues: missing/invalid ISIN, quantity, price, or currency; 719 currency conversions and 2,734 ISIN standardizations performed.",
+      "compliance_status": "Significant breaches detected: Non-compliance due to data quality failures, late confirmations, and counterparty mismatches. Immediate remediation and escalation required.",
+      "summary": "Reconciliation of 2,847 internal trades against 2,831 external confirmations achieved 2,671 matches (2,453 perfect, 218 fuzzy). Identified 442 key breaks: majority are data quality/critical, with high-priority splits between economic/timing breaks. Several compliance risks require urgent remediation, particularly in data quality, economic mismatches, and late confirmations."
+    },
+    "metadata": {
+      "agent_name": "Reconciliation Coordinator",
+      "timestamp": "2024-06-17T16:21:00Z",
+      "sub_agents_invoked": [
+        "Internal Trade Analyzer",
+        "External Confirmation Matcher",
+        "Rules & Tolerance Agent"
+      ]
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,145 @@
+{
+  "workflow_name": "Trade Reconciliation Hub",
+  "description": "Orchestrates trade matching workflow with specialized sub-agents for internal trade analysis, external confirmation matching, and rules validation",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Trade Data Input",
+      "nodeCategory": "input",
+      "position": { "x": 100, "y": 200 }
+    },
+    {
+      "id": "reconciliation_coordinator",
+      "type": "Agent",
+      "label": "Reconciliation Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "6965a0cc53963ad1e1151725",
+      "agent_name": "Reconciliation Coordinator",
+      "agent_type": "manager",
+      "position": { "x": 400, "y": 200 }
+    },
+    {
+      "id": "internal_trade_analyzer",
+      "type": "Agent",
+      "label": "Internal Trade Analyzer",
+      "nodeCategory": "agent",
+      "agent_id": "6965a07cee6d749fb303d731",
+      "agent_name": "Internal Trade Analyzer",
+      "agent_type": "sub-agent",
+      "position": { "x": 400, "y": 400 }
+    },
+    {
+      "id": "external_confirmation_matcher",
+      "type": "Agent",
+      "label": "External Confirmation Matcher",
+      "nodeCategory": "agent",
+      "agent_id": "6965a09153963ad1e1151724",
+      "agent_name": "External Confirmation Matcher",
+      "agent_type": "sub-agent",
+      "position": { "x": 600, "y": 400 }
+    },
+    {
+      "id": "rules_tolerance_agent",
+      "type": "Agent",
+      "label": "Rules & Tolerance Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6965a0b0ee6d749fb303d735",
+      "agent_name": "Rules & Tolerance Agent",
+      "agent_type": "sub-agent",
+      "has_knowledge_base": true,
+      "rag_id": "6965a09fee18986913061969",
+      "position": { "x": 800, "y": 400 }
+    },
+    {
+      "id": "audit_report_agent",
+      "type": "Agent",
+      "label": "Audit Report Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6965a0f053963ad1e115172f",
+      "agent_name": "Audit Report Agent",
+      "agent_type": "independent",
+      "position": { "x": 700, "y": 200 }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Reconciliation Results",
+      "nodeCategory": "end",
+      "position": { "x": 1000, "y": 300 }
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "reconciliation_coordinator" },
+    { "source": "reconciliation_coordinator", "target": "internal_trade_analyzer" },
+    { "source": "reconciliation_coordinator", "target": "external_confirmation_matcher" },
+    { "source": "reconciliation_coordinator", "target": "rules_tolerance_agent" },
+    { "source": "reconciliation_coordinator", "target": "audit_report_agent" },
+    { "source": "internal_trade_analyzer", "target": "output_node" },
+    { "source": "external_confirmation_matcher", "target": "output_node" },
+    { "source": "rules_tolerance_agent", "target": "output_node" },
+    { "source": "audit_report_agent", "target": "output_node" }
+  ],
+  "agents": [
+    {
+      "agent_id": "6965a0cc53963ad1e1151725",
+      "agent_name": "Reconciliation Coordinator",
+      "agent_type": "manager",
+      "description": "Orchestrates trade matching workflow, routes data to specialized sub-agents, aggregates break identification results, and generates exception recommendations",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [
+        "6965a07cee6d749fb303d731",
+        "6965a09153963ad1e1151724",
+        "6965a0b0ee6d749fb303d735"
+      ]
+    },
+    {
+      "agent_id": "6965a07cee6d749fb303d731",
+      "agent_name": "Internal Trade Analyzer",
+      "agent_type": "sub-agent",
+      "description": "Parses and validates internal trade files, normalizes trade attributes (ISIN, quantity, price, currency), flags data quality issues",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6965a09153963ad1e1151724",
+      "agent_name": "External Confirmation Matcher",
+      "agent_type": "sub-agent",
+      "description": "Processes counterparty confirmations, performs fuzzy matching against internal trades, identifies confirmation breaks and timing mismatches",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6965a0b0ee6d749fb303d735",
+      "agent_name": "Rules & Tolerance Agent",
+      "agent_type": "sub-agent",
+      "description": "Applies reconciliation rules, tolerance thresholds, and regulatory requirements from knowledge base to validate matches and classify break severity",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "6965a09fee18986913061969",
+      "rag_name": "reconciliationrulestolerancekbru1x"
+    },
+    {
+      "agent_id": "6965a0f053963ad1e115172f",
+      "agent_name": "Audit Report Agent",
+      "agent_type": "independent",
+      "description": "Generates comprehensive reconciliation reports with break summaries, resolution actions, and audit trails for compliance documentation",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1
+    }
+  ],
+  "created_at": "2026-01-13T00:00:00Z",
+  "updated_at": "2026-01-13T00:00:00Z"
+}

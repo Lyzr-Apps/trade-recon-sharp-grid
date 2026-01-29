@@ -1,0 +1,109 @@
+{
+  "agent_name": "Internal Trade Analyzer",
+  "agent_id": "6965a07cee6d749fb303d731",
+  "agent_purpose": "parser",
+  "description": "Parses and validates internal trade files, returns structured trade data with quality flags",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "trades_processed": "number",
+      "valid_trades": [
+        {
+          "trade_id": "string",
+          "isin": "string",
+          "quantity": "number",
+          "price": "number",
+          "currency": "string",
+          "trade_date": "string"
+        }
+      ],
+      "data_quality_issues": [
+        "any"
+      ],
+      "normalization_summary": {
+        "total_normalized": "number",
+        "currency_conversions": "number",
+        "isin_standardizations": "number"
+      },
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "trades_processed": 2,
+      "valid_trades": [
+        {
+          "trade_id": "FX-2025-001",
+          "isin": "US0378331005",
+          "quantity": 1000,
+          "price": 150.25,
+          "currency": "USD",
+          "trade_date": "2025-01-15"
+        },
+        {
+          "trade_id": "FX-2025-002",
+          "isin": "GB0002374006",
+          "quantity": 500,
+          "price": 85.5,
+          "currency": "GBP",
+          "trade_date": "2025-01-15"
+        }
+      ],
+      "data_quality_issues": [],
+      "normalization_summary": {
+        "total_normalized": 2,
+        "currency_conversions": 0,
+        "isin_standardizations": 2
+      },
+      "summary": "Processed 2 trades. All fields present and formats valid. ISINs and currencies standardized. No data quality issues detected."
+    },
+    "metadata": {
+      "agent_name": "Internal Trade Analyzer",
+      "timestamp": "2024-06-13T19:15:28Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-13T01:35:19.595184",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "trades_processed": 2,
+      "valid_trades": [
+        {
+          "trade_id": "FX-2025-001",
+          "isin": "US0378331005",
+          "quantity": 1000,
+          "price": 150.25,
+          "currency": "USD",
+          "trade_date": "2025-01-15"
+        },
+        {
+          "trade_id": "FX-2025-002",
+          "isin": "GB0002374006",
+          "quantity": 500,
+          "price": 85.5,
+          "currency": "GBP",
+          "trade_date": "2025-01-15"
+        }
+      ],
+      "data_quality_issues": [],
+      "normalization_summary": {
+        "total_normalized": 2,
+        "currency_conversions": 0,
+        "isin_standardizations": 2
+      },
+      "summary": "Processed 2 trades. All fields present and formats valid. ISINs and currencies standardized. No data quality issues detected."
+    },
+    "metadata": {
+      "agent_name": "Internal Trade Analyzer",
+      "timestamp": "2024-06-13T19:15:28Z"
+    }
+  },
+  "test_passed": true
+}

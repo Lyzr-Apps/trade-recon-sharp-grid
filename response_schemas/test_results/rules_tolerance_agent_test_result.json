@@ -1,0 +1,49 @@
+{
+  "agent_name": "Rules & Tolerance Agent",
+  "agent_id": "6965a0b0ee6d749fb303d735",
+  "test_message": "Evaluate this trade match: Internal Trade - Price: 150.25 USD, Quantity: 1000. External Confirmation - Price: 150.30 USD, Quantity: 1000. Check if variance is within tolerance and classify severity.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-13T01:35:30.750710",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "trades_validated": 1,
+      "within_tolerance": [
+        {
+          "internal_trade": {
+            "price": 150.25,
+            "quantity": 1000
+          },
+          "external_confirmation": {
+            "price": 150.3,
+            "quantity": 1000
+          },
+          "price_variance": 0.05,
+          "quantity_variance": 0,
+          "within_price_tolerance": true,
+          "within_quantity_tolerance": true
+        }
+      ],
+      "breaks_by_severity": {
+        "critical": [],
+        "high": [],
+        "medium": [],
+        "low": []
+      },
+      "compliance_flags": [],
+      "rules_applied": [
+        "Price variance rule: 0.05 USD difference evaluated against tolerance",
+        "Quantity exact match rule: 0 variance",
+        "Regulatory check: Both trades meet matched amount requirements"
+      ],
+      "summary": "Trade match shows a price variance of 0.05 USD and an exact match in quantity (1000). Both differences are within tolerance thresholds and no breaks or compliance issues are identified."
+    },
+    "metadata": {
+      "agent_name": "Rules & Tolerance Agent",
+      "timestamp": "2024-07-06T15:54:31Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"trades_validated\": 1,\n    \"within_tolerance\": [\n      {\n        \"internal_trade\": {\n          \"price\": 150.25,\n          \"quantity\": 1000\n        },\n        \"external_confirmation\": {\n          \"price\": 150.30,\n          \"quantity\": 1000\n        },\n        \"price_variance\": 0.05,\n        \"quantity_variance\": 0,\n        \"within_price_tolerance\": true,\n        \"within_quantity_tolerance\": true\n      }\n    ],\n    \"breaks_by_severity\": {\n      \"critical\": [],\n      \"high\": [],\n      \"medium\": [],\n      \"low\": []\n    },\n    \"compliance_flags\": [],\n    \"rules_applied\": [\n      \"Price variance rule: 0.05 USD difference evaluated against tolerance\",\n      \"Quantity exact match rule: 0 variance\",\n      \"Regulatory check: Both trades meet matched amount requirements\"\n    ],\n    \"summary\": \"Trade match shows a price variance of 0.05 USD and an exact match in quantity (1000). Both differences are within tolerance thresholds and no breaks or compliance issues are identified.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Rules & Tolerance Agent\",\n    \"timestamp\": \"2024-07-06T15:54:31Z\"\n  }\n}"
+}

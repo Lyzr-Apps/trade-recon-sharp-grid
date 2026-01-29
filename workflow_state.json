@@ -1,0 +1,45 @@
+{
+  "workflow_complete": true,
+  "agents_created": 5,
+  "manager_agents": 1,
+  "sub_agents": 3,
+  "independent_agents": 1,
+  "knowledge_bases": 1,
+  "agent_ids": {
+    "reconciliation_coordinator": "6965a0cc53963ad1e1151725",
+    "internal_trade_analyzer": "6965a07cee6d749fb303d731",
+    "external_confirmation_matcher": "6965a09153963ad1e1151724",
+    "rules_tolerance_agent": "6965a0b0ee6d749fb303d735",
+    "audit_report_agent": "6965a0f053963ad1e115172f"
+  },
+  "knowledge_base_ids": {
+    "reconciliation_rules_tolerance_kb": "6965a09fee18986913061969"
+  },
+  "response_schemas_saved": [
+    "internal_trade_analyzer_response.json",
+    "external_confirmation_matcher_response.json",
+    "rules_tolerance_agent_response.json",
+    "reconciliation_coordinator_response.json",
+    "audit_report_agent_response.json"
+  ],
+  "workflow_architecture": {
+    "pattern": "manager-subagent + independent",
+    "manager": {
+      "name": "Reconciliation Coordinator",
+      "id": "6965a0cc53963ad1e1151725",
+      "manages": [
+        "6965a07cee6d749fb303d731",
+        "6965a09153963ad1e1151724",
+        "6965a0b0ee6d749fb303d735"
+      ]
+    },
+    "independent_agents": [
+      {
+        "name": "Audit Report Agent",
+        "id": "6965a0f053963ad1e115172f"
+      }
+    ]
+  },
+  "status": "complete",
+  "created_at": "2026-01-13T00:00:00Z"
+}
